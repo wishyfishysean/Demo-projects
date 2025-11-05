@@ -1,0 +1,119 @@
+
+<!--Proof of conecpt grade 9 lesson-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Change Game</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f2f2f2;
+      transition: background-color 0.5s ease;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #colorDisplay {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 20px;
+    }
+
+    button {
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005ea6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Color Change Game Demo</h1>
+  <p id="colorDisplay">Click the button to change the color!</p>
+  <button id="colorBtn">Change Color</button>
+
+  <script>
+    const button = document.getElementById("colorBtn");
+    const colorDisplay = document.getElementById("colorDisplay");
+
+    button.addEventListener("click", () => {
+      const randomColor = getRandomColor();
+      document.body.style.backgroundColor = randomColor;
+      colorDisplay.textContent = "Current Color: " + randomColor;
+    });
+
+    function getRandomColor() {
+      const letters = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+    // Smooth transition effect
+let transitioning = false;
+
+function smoothColorChange(newColor) {
+  if (transitioning) return; // prevent overlap
+  transitioning = true;
+
+  const body = document.body;
+  const currentColor = window.getComputedStyle(body).backgroundColor;
+  const fadeLayer = document.createElement("div");
+
+  // create a temporary overlay
+  fadeLayer.style.position = "fixed";
+  fadeLayer.style.top = "0";
+  fadeLayer.style.left = "0";
+  fadeLayer.style.width = "100%";
+  fadeLayer.style.height = "100%";
+  fadeLayer.style.backgroundColor = newColor;
+  fadeLayer.style.opacity = "0";
+  fadeLayer.style.transition = "opacity 0.8s ease";
+  fadeLayer.style.zIndex = "-1";
+
+  document.body.appendChild(fadeLayer);
+
+  // trigger fade-in
+  requestAnimationFrame(() => {
+    fadeLayer.style.zIndex = "0";
+    fadeLayer.style.opacity = "1";
+  });
+
+  // remove overlay after fade completes
+  setTimeout(() => {
+    body.style.backgroundColor = newColor;
+    fadeLayer.remove();
+    transitioning = false;
+  }, 800);
+}
+
+// modify the button event listener
+button.addEventListener("click", () => {
+  const randomColor = getRandomColor();
+  smoothColorChange(randomColor);
+  colorDisplay.textContent = "Current Color: " + randomColor;
+});
+
+  </script>
+</body>
+</html>
+

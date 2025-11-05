@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch-a-Sketch Game</title>
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    canvas {
+      border: 3px solid #0078d4;
+      border-radius: 8px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      cursor: crosshair;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #0078d4;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005ea6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Etch-a-Sketch Game</h1>
+  <p>Use your arrow keys to draw!</p>
+  <canvas id="drawCanvas" width="500" height="400"></canvas>
+  <button id="clearBtn">Clear Drawing</button>
+
+  <script>
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    const clearBtn = document.getElementById("clearBtn");
+
+    let x = canvas.width / 2;
+    let y = canvas.height / 2;
+    const moveAmount = 10;
+
+    // initial starting point
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#0078d4";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+
+    function drawLine(newX, newY) {
+      ctx.lineTo(newX, newY);
+      ctx.stroke();
+    }
+
+    function handleKeyPress(event) {
+      switch (event.key) {
+        case "ArrowUp":
+          y -= moveAmount;
+          break;
+        case "ArrowDown":
+          y += moveAmount;
+          break;
+        case "ArrowLeft":
+          x -= moveAmount;
+          break;
+        case "ArrowRight":
+          x += moveAmount;
+          break;
+        default:
+          return;
+      }
+      drawLine(x, y);
+    }
+
+    // clear canvas
+    clearBtn.addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    });
+
+    window.addEventListener("keydown", handleKeyPress);
+  </script>
+</body>
+</html>
+
